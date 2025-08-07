@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Clock</title>
+  
+  <!-- ✅ Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    body {
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    #timer {
+      font-size: 5rem;
+      font-weight: bold;
+      padding: 20px 40px;
+      border: 4px solid white;
+      border-radius: 15px;
+      background-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="text-center">
+    <h1 id="timer">--:--:--</h1>
+  </div>
+
+<script>
+  setInterval(() => {
+    const date = new Date();
+    let hour = date.getHours();
+    let minute = date.getMinutes();
+    let second = date.getSeconds();
+
+    if (hour < 10) {
+      hour = '0' + hour;
+    } else {
+      hour = hour;
+    }
+
+    if (minute < 10) {
+      minute = '0' + minute;
+    } else {
+      minute = minute;
+    }
+
+    if (second < 10) {
+      second = '0' + second;
+    } else {
+      second = second;
+    }
+
+    const timeString = `${hour}:${minute}:${second}`;
+    document.querySelector('#timer').innerHTML = timeString;
+  }, 1000);
+</script>
+
+</body>
+</html>

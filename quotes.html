@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quote Generator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #c3ecf7, #f5f7fa);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .quote-box {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .quote-box:hover {
+      transform: translateY(-5px);
+    }
+
+    #quotesText {
+      font-size: 1.25rem;
+      color: #333;
+      transition: opacity 0.4s ease-in-out;
+      min-height: 80px;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      border-color: #007bff;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="quote-box col-10 col-md-6 text-center">
+    <p class="fst-italic fw-bold" id="quotesText">Click the button to get inspired!</p>
+    <button type="button" class="btn btn-primary mt-3 px-4 py-2 shadow" onclick="showQuotes()">Click Me!</button>
+  </div>
+
+  <script>
+    function showQuotes() {
+      const arr = [
+        "Success is not final; failure is not fatal: It is the courage to continue that counts 😄",
+        "It's not whether you get knocked down, it's whether you get up. 😄",
+        "I never dreamt of success. 😄",
+        "Success seems to be connected with action. 🚀"
+      ];
+      const randomIndex = Math.floor(Math.random() * arr.length);
+      const quoteText = document.getElementById('quotesText');
+
+    
+        quoteText.innerHTML = arr[randomIndex];
+   
+    }
+  </script>
+</body>
+</html>
